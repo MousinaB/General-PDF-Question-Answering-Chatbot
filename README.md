@@ -53,7 +53,7 @@ streamlit run app.py
 ## Deploy on Streamlit Community Cloud
 
 1. Push this repo to GitHub.
-2. On [share.streamlit.io](https://share.streamlit.io), create an app with main file `app.py` and Python 3.11.
+2. Create an app with main file `app.py` and Python 3.11.
 3. Under **Advanced settings → Secrets**, add:
    ```
    GOOGLE_API_KEY = "your-gemini-api-key"
@@ -61,12 +61,6 @@ streamlit run app.py
 
 Never commit API keys to the repo.
 
-## Docker (optional)
-
-```bash
-docker build -t pdf-chatbot .
-docker run -p 7860:7860 -e GOOGLE_API_KEY="your-key" pdf-chatbot
-```
 
 ## Notebook
 
