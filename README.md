@@ -2,7 +2,7 @@
 
 A Streamlit web app that lets you upload any text-based PDF and ask questions about it. It uses **Retrieval-Augmented Generation (RAG)** with LangChain, FAISS, Hugging Face embeddings and Google Gemini, and shows the source pages for each answer.
 
-**Live demo:** _add your Streamlit link here_
+**Live demo:** https://general-pdf-question-answering-chatbot-dt2sx4jboq4dzcir9udnnw.streamlit.app/
 
 ## Features
 
