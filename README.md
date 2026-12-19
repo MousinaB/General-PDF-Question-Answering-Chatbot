@@ -48,7 +48,7 @@ export GOOGLE_API_KEY="your-gemini-api-key"
 streamlit run app.py
 ```
 
-Get a free key from [Google AI Studio](https://aistudio.google.com/app/apikey). Optionally set `GEMINI_MODEL` to use a different Gemini model.
+
 
 ## Deploy on Streamlit Community Cloud
 
