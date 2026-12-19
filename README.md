@@ -28,16 +28,45 @@ A Streamlit web app that lets you upload any text-based PDF and ask questions ab
 | LLM | Google Gemini (default `gemini-3.7-flash`) |
 | Framework | LangChain |
 
-## How it works
+## How It Works
 
+The application follows a Retrieval-Augmented Generation (RAG) pipeline.
+
+```text
+Upload PDF
+    ↓
+Extract Text and Metadata
+    ↓
+Split Document into Chunks
+    ↓
+Generate Embeddings using MiniLM
+    ↓
+Store Embeddings in FAISS
+    ↓
+User Asks a Question
+    ↓
+Rewrite Follow-up Questions using Chat History
+    ↓
+Retrieve Relevant Chunks
+    ↓
+Send Retrieved Context to Gemini
+    ↓
+Generate Answer with Source Page References
 ```
-Upload PDF → extract text + metadata → split into chunks → embed with MiniLM
-→ store in FAISS → user question → (rewrite follow-ups) → retrieve chunks
-→ Gemini answers using only the retrieved context → answer + source pages
-```
 
-Broad questions such as "summarize" or "list all" skip retrieval and use the full document text (or condensed notes for very large PDFs).
+For broad questions such as "summarize the document" or "list all stories", the application can use the full document text instead of standard similarity-based retrieval. For very large PDFs, condensed notes are used to manage context size.
 
+## Tested Document
+
+The chatbot was tested using the following PDF:
+
+- **PDF Name:** Short Stories in English for Beginners
+- **Total Pages:** 200
+- **Total Chunks:** 340
+- **Chunk Size:** 1000 characters
+- **Chunk Overlap:** 200 characters
+
+Testing included questions about the book title, author, story content and other information available in the document.
 ## Run locally
 
 ```bash
@@ -79,5 +108,6 @@ Never commit API keys to the repo.
 - OCR for scanned documents
 - Multiple PDF uploads
 - Hybrid search and reranking
+
 - Better table and figure extraction
 - Downloadable answers and summaries
